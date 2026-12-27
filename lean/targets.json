@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-145046-CCC0-LinearReversibleSynthesisDepthFiveTimesWires",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3af48b97044d898573da91baccbb44ddf03d72ce58df2fa59e1994df7ff2cef2",
+      "source": {
+        "revision": "8d4e8495bac272d756a320f13e1282a838bcdc84",
+        "path": "README.md",
+        "sha256": "db225ed9950effb2393a3fb8cb699d3a19a98d1773b7d1a96d33546e8176eb17",
+        "authors": [
+          "Samuel A. Kutin",
+          "David Petrie Moulton",
+          "Lawren Smithline"
+        ],
+        "locator": "Section 5, paragraph 1, previously known linear reversible bound, page 33",
+        "prior_credit": "Samuel A. Kutin, David Petrie Moulton, Lawren Smithline, Computation at a distance, arXiv version one"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive $n$, each invertible binary $n\\times n$ matrix is implemented in the original wire order by a circuit of adjacent CNOT gates of depth at most $5n$.",
+          "title": "Linear reversible synthesis on a line at five times the wire count",
+          "value": "This is a precise formal comparison bound using just linear reversible gates and the original wire order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，任意可逆二元 $n\\times n$ 矩阵都能在原线序上由深度至多 $5n$ 的相邻 CNOT 电路实现。",
+          "title": "直线上五倍线数深度的可逆线性合成",
+          "value": "该命题给出只用可逆线性门且保持原线序时的精确比较基准。"
+        }
+      }
+    }
+  }
 }
