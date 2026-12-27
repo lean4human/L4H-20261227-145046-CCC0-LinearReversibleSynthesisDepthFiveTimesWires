@@ -1,0 +1,48 @@
+import Mathlib
+
+abbrev LinePauliIndex (n : ℕ) := Fin n ⊕ Fin n
+abbrev LineTableau (n : ℕ) := Matrix (LinePauliIndex n) (LinePauliIndex n) (ZMod 2)
+
+def lineWire {n : ℕ} : LinePauliIndex n → Fin n
+  | .inl i => i
+  | .inr i => i
+
+def lineLocal {n : ℕ} (A : LineTableau n) : Prop :=
+  A ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) ∧
+    ∀ r c, lineWire r ≠ lineWire c → A r c = 0
+
+def lineCnot {n : ℕ} (control target : Fin n) : LineTableau n :=
+  1 + Matrix.single (Sum.inl target) (Sum.inl control) 1 +
+    Matrix.single (Sum.inr control) (Sum.inr target) 1
+
+def lineAdjacent {n : ℕ} (control target : Fin n) : Prop :=
+  control.val + 1 = target.val ∨ target.val + 1 = control.val
+
+def lineDisjoint {n : ℕ} (g h : Fin n × Fin n) : Prop :=
+  g.1 ≠ h.1 ∧ g.1 ≠ h.2 ∧ g.2 ≠ h.1 ∧ g.2 ≠ h.2
+
+def lineCnotLayer {n : ℕ} (A : LineTableau n) : Prop :=
+  ∃ gates : List (Fin n × Fin n),
+    (∀ p ∈ gates, lineAdjacent p.1 p.2) ∧ gates.Pairwise lineDisjoint ∧
+      A = (gates.map (fun p => lineCnot p.1 p.2)).prod
+
+def lineCircuit {n : ℕ} (initial : LineTableau n)
+    (steps : List (LineTableau n × LineTableau n)) : LineTableau n :=
+  steps.foldl (fun current step => step.2 * step.1 * current) initial
+
+def lineSynthesizable {n : ℕ} (depth : ℕ) (U : LineTableau n) : Prop :=
+  ∃ initial steps, lineLocal initial ∧
+    steps.length ≤ depth ∧
+    (∀ b ∈ steps, lineCnotLayer b.1 ∧ lineLocal b.2) ∧
+    lineCircuit initial steps = U
+
+def lineClassical {n : ℕ} (i j : Fin n) :
+    Matrix (Fin n) (Fin n) (ZMod 2) := 1 + Matrix.single j i 1
+
+def wishpool_target_prop : Prop :=
+  ∀ n : ℕ, 0 < n → ∀ U : Matrix (Fin n) (Fin n) (ZMod 2), U.det ≠ 0 →
+    ∃ layers : List (List (Fin n × Fin n)), layers.length ≤ 5 * n ∧
+      (∀ layer ∈ layers, (∀ p ∈ layer, lineAdjacent p.1 p.2) ∧
+        layer.Pairwise lineDisjoint) ∧
+      layers.foldl (fun current layer =>
+        (layer.map (fun p => lineClassical p.1 p.2)).prod * current) 1 = U
