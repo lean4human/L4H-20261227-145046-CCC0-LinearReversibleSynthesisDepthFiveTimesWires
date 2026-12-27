@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one wire the only invertible binary matrix is the identity. The older paper starts at two, and the empty circuit covers one.",
+      "clause": "claim-1",
+      "conclusion": "The final product is the selected matrix in the original order with at most five times the wire count layers.",
+      "definitions": "A CNOT row action adds the control row to the target over the binary field. Each layer is a matching.",
+      "dependencies": "The older construction applies two and three gates per box in its two stages, equivalent under the fixed matrix convention.",
+      "hypotheses": "The determinant is nonzero. All gates are adjacent CNOT gates and output wire identities are fixed.",
+      "nonvacuity": "The identity and any one adjacent elementary gate show that the constraint set is populated.",
+      "quantifiers": "For every positive wire count and every invertible binary matrix, the target asks for some bounded circuit.",
+      "scope_and_credit": "The mathematical proof is due to Kutin, Moulton and Smithline. The selected edition recalls it with the same bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f10d8e9b7854f54b0743934ad3de561f87ad0a2b99922658280d22cf53c0bd9",
+  "repository": "lean4human/L4H-20261227-145046-CCC0-LinearReversibleSynthesisDepthFiveTimesWires",
+  "reviewer_operation": "site-review-NELdTyXUTCCOJ9EvmOE9pG_0KAn45dDaRX8Penpy8cA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original theorem covers arbitrary invertible binary matrices using two stages on the same fixed line of wires. The Lean statement tests nonzero determinant, requires adjacent, disjoint same-layer row actions, and multiplies the layers from the identity until it obtains the input matrix. The left-action convention is equivalent to the paper's column-operation convention by transposing the linear maps, with the gate directions and depth bound still available. The one-wire extension follows by the identity.",
+  "source_digest": "db225ed9950effb2393a3fb8cb699d3a19a98d1773b7d1a96d33546e8176eb17",
+  "target_id": "proposition"
+}
