@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3af48b97044d898573da91baccbb44ddf03d72ce58df2fa59e1994df7ff2cef2",
-      "source": {
-        "revision": "8d4e8495bac272d756a320f13e1282a838bcdc84",
-        "path": "README.md",
-        "sha256": "db225ed9950effb2393a3fb8cb699d3a19a98d1773b7d1a96d33546e8176eb17",
-        "authors": [
-          "Samuel A. Kutin",
-          "David Petrie Moulton",
-          "Lawren Smithline"
-        ],
-        "locator": "Section 5, paragraph 1, previously known linear reversible bound, page 33",
-        "prior_credit": "Samuel A. Kutin, David Petrie Moulton, Lawren Smithline, Computation at a distance, arXiv version one"
-      },
       "reading": {
         "en": {
           "statement": "For every positive $n$, each invertible binary $n\\times n$ matrix is implemented in the original wire order by a circuit of adjacent CNOT gates of depth at most $5n$.",
@@ -37,7 +23,45 @@
           "title": "直线上五倍线数深度的可逆线性合成",
           "value": "该命题给出只用可逆线性门且保持原线序时的精确比较基准。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One wire has no adjacent pair. The identity is the only invertible one-wire binary map and uses zero gates.",
+        "correspondence": {
+          "conclusion": "For every positive $n$, each invertible binary $n\\times n$ matrix is implemented in the original wire order by a circuit of adjacent CNOT gates of depth at most $5n$.",
+          "correspondence": "The Lean proposition is closed and uses ordered wires with no free relabeling. An elementary binary matrix adds the control bit into the target. The two stages in the original proof use alternating even and odd matchings at twice and three times the wire count.",
+          "definitions": "Each CNOT adds its control coordinate to its target coordinate over $\\mathbb F_2$. Each layer consists of gates on disjoint edges of the line. Only CNOT gates are permitted.",
+          "hypotheses": "Each CNOT adds its control coordinate to its target coordinate over $\\mathbb F_2$. Each layer consists of gates on disjoint edges of the line. Only CNOT gates are permitted.",
+          "reviewer": "site-review-NELdTyXUTCCOJ9EvmOE9pG_0KAn45dDaRX8Penpy8cA",
+          "scope": "Section 5, paragraph 1, previously known linear reversible bound, page 33",
+          "source_statement": "For every positive $n$, each invertible binary $n\\times n$ matrix is implemented in the original wire order by a circuit of adjacent CNOT gates of depth at most $5n$."
+        },
+        "dependencies": "An elementary binary matrix adds the control bit into the target. The two stages in the original proof use alternating even and odd matchings at twice and three times the wire count.",
+        "domains": "Each CNOT adds its control coordinate to its target coordinate over $\\mathbb F_2$. Each layer consists of gates on disjoint edges of the line. Only CNOT gates are permitted.",
+        "evidence": {
+          "audit_sha256": "d88c68013f4aa01d010b32b5322c970277c3063eb00e6fd51bb80a7588ac248d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f10d8e9b7854f54b0743934ad3de561f87ad0a2b99922658280d22cf53c0bd9"
+        },
+        "nonvacuity": "One wire has no adjacent pair. The identity is the only invertible one-wire binary map and uses zero gates.",
+        "preparer": "site-publication-8d4e8495bac272d756a320f13e1282a838bcdc84",
+        "reviewer": "site-review-NELdTyXUTCCOJ9EvmOE9pG_0KAn45dDaRX8Penpy8cA",
+        "source_sha256": "db225ed9950effb2393a3fb8cb699d3a19a98d1773b7d1a96d33546e8176eb17",
+        "target_digest": "3af48b97044d898573da91baccbb44ddf03d72ce58df2fa59e1994df7ff2cef2"
+      },
+      "source": {
+        "authors": [
+          "Samuel A. Kutin",
+          "David Petrie Moulton",
+          "Lawren Smithline"
+        ],
+        "locator": "Section 5, paragraph 1, previously known linear reversible bound, page 33",
+        "path": "README.md",
+        "prior_credit": "Samuel A. Kutin, David Petrie Moulton, Lawren Smithline, Computation at a distance, arXiv version one",
+        "revision": "8d4e8495bac272d756a320f13e1282a838bcdc84",
+        "sha256": "db225ed9950effb2393a3fb8cb699d3a19a98d1773b7d1a96d33546e8176eb17"
+      },
+      "state": "ready",
+      "target_digest": "3af48b97044d898573da91baccbb44ddf03d72ce58df2fa59e1994df7ff2cef2"
     }
   }
 }
